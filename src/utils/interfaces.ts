@@ -20,7 +20,8 @@ export interface IAMOAuthor {
 }
 
 export interface IAMOAddonResponse {
-  id: string
+  id: number
+  guid: string
   authors: IAMOAuthor[]
   name: string | { [locale: string]: string }
   default_locale: string

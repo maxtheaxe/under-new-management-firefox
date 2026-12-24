@@ -6,7 +6,8 @@ describe("getLocaleValue", () => {
   it("should use default locale when en-US is not available", async () => {
     // Arrange
     const data = {
-      id: "dummy",
+      id: 12345,
+      guid: "dummy",
       default_locale: "es-ES",
       name: {
         "es-ES": "Español Extension",
@@ -45,7 +46,8 @@ describe("getLocaleValue", () => {
   it("should prefer en-US over default locale", async () => {
     // Arrange
     const data = {
-      id: "dummy",
+      id: 12345,
+      guid: "dummy",
       default_locale: "es-ES",
       name: {
         "en-US": "English Extension",
@@ -84,7 +86,8 @@ describe("getLocaleValue", () => {
   it("should fallback to any locale when neither en-US nor default is available", async () => {
     // Arrange
     const data = {
-      id: "dummy",
+      id: 12345,
+      guid: "dummy",
       default_locale: "es-ES", // Not available in name object
       name: {
         "fr-FR": "Extension Française",

@@ -86,13 +86,13 @@ export async function extensionLookup(
         // valid response
         const addonInfo: IAMOAddonResponse = await response.json()
         // check for other potential failure cases
-        if (addonInfo.id !== extensionId) {
+        if (addonInfo.guid !== extensionId) {
           failedExtensionIds.push(extensionId)
         } else {
           // build author name strings
           // (sticking with save format of upstream chrome extension)
           successfulExtensionIds.push({
-            extension_id: addonInfo.id, // use AMO id instead of local id
+            extension_id: addonInfo.guid, // use AMO guid instead of local id
             extension_name:
               typeof addonInfo.name === "string"
                 ? addonInfo.name
