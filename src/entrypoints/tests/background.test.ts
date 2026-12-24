@@ -82,7 +82,8 @@ describe("extensionLookup", () => {
         // Arrange
         const expected = [
             {
-                id: "dummy",
+                id: 12345,
+                guid: "dummy",
                 name: { "en-US": "dummy" },
                 authors: [
                     { id: "person" },
@@ -101,7 +102,7 @@ describe("extensionLookup", () => {
                 url = url_;
             }
 
-            const ext = expected.find((e) => url.includes(e.id));
+            const ext = expected.find((e) => url.includes(e.guid));
             if (!ext) {
                 throw "invalid request";
             }
@@ -113,7 +114,7 @@ describe("extensionLookup", () => {
 
         // Act
         const result = await background.extensionLookup(
-            expected.map((e) => e.id),
+            expected.map((e) => e.guid),
             "",
         );
 
@@ -124,7 +125,7 @@ describe("extensionLookup", () => {
 
         for (const ext of expected) {
             const matching = result.matched_extension_data.find(
-                (e) => e.extension_id === ext.id,
+                (e) => e.extension_id === ext.guid,
             );
 
             expect(matching).toBeDefined();
@@ -153,7 +154,8 @@ describe("extensionLookup", () => {
     it("should handle en-US locale missing", async () => {
         // Arrange
         const data = {
-            id: "dummy",
+            id: 12345,
+            guid: "dummy",
             name: { "en-AU": "uoᴉsuǝʇxǝ" },
             authors: [
                 { id: "person" },
@@ -181,7 +183,8 @@ describe("extensionLookup", () => {
     it("should check that the response is for the right extension", async () => {
         // Arrange
         const data = {
-            id: "different id",
+            id: 12345,
+            guid: "different id",
             name: { "en-US": "dummy" },
             authors: [
                 { id: "person" },
@@ -204,7 +207,7 @@ describe("extensionLookup", () => {
         ).toBe(1);
         expect(result.matched_extension_data).toHaveLength(0);
         expect(result.matched_extension_data?.[0]?.extension_id).not.toBe(
-            data.id,
+            data.guid,
         );
     });
 });
